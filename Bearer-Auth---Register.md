@@ -1,4 +1,4 @@
-# Basic Auth - Register
+# Bearer Auth - Register
 
 Get the details of the currently Authenticated User along with basic
 subscription information.

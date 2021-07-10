@@ -1,56 +1,78 @@
-# Basic Auth
+## Basic Authentication
 
-Used to collect a Token for a registered User.
+Basic authentication with simple base64 encoding/decoding into the header.
 
-**URL** : `/api/login/`
+|   **Base URL**    |          `http://localhost:3000` _default_ _can change on `.env`_          |
+| :---------------: | :------------------------------------------------------------------------: |
+| **API Endpoint**  |                                    `/`                                     |
+|    **Method**     |                                   `GET`                                    |
+| **Authorization** | `Basic Auth` `Authorization: Basic <BASE64_ENCODED_USERNAME_AND_PASSWORD>` |
 
-**Method** : `POST`
+## Success Response `200 OK`
 
-**Auth required** : NO
-
-**Data constraints**
-
-```json
-{
-    "username": "[valid email address]",
-    "password": "[password in plain text]"
-}
-```
-
-**Data example**
+**Response Body**
 
 ```json
-{
-    "username": "iloveauth@example.com",
-    "password": "abcd1234"
-}
+[
+  {
+    "id": 1,
+    "name": "Milk"
+  },
+  {
+    "id": 2,
+    "name": "Cheese"
+  }
+]
 ```
 
-## Success Response
+## Error Response `401 Unauthorized`
 
-**Code** : `200 OK`
+- **Condition**: Authorization header missing
 
-**Content example**
+  **Response**:
 
-```json
-{
-    "token": "93144b288eb1fdccbe46d6fc0f241a51766ecd3d"
-}
-```
+  ```json
+  {
+    "error": "Authorization header missing!"
+  }
+  ```
 
-## Error Response
+- **Condition** : Incorrect authorization type
 
-**Condition** : If 'username' and 'password' combination is wrong.
+  **Response** :
 
-**Code** : `400 BAD REQUEST`
+  ```json
+  {
+    "error": "Incorrect authorization type"
+  }
+  ```
 
-**Content** :
+- **Condition**: Header incorrect credential
 
-```json
-{
-    "non_field_errors": [
-        "Unable to login with provided credentials."
-    ]
-}
-```
-{"mode":"full","isActive":false}
+  **Response**:
+
+  ```json
+  {
+    "error": "Header incorrect credential!"
+  }
+  ```
+
+- **Condition**: Username incorrect!
+
+  **Response**:
+
+  ```json
+  {
+    "error": "Username incorrect!"
+  }
+  ```
+
+- **Condition**: Password incorrect
+
+  **Response**:
+
+  ```json
+  {
+    "error": "Password incorrect!"
+  }
+  ```

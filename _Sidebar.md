@@ -2,7 +2,7 @@
 * **[[Usage]]**
 * **Example API Documentation**
   + [[Basic Auth]]
-  + [[Bearer Auth]]
+  + Bearer Auth
     - [[Register]]
     - [[Login]]
     - [[Authentication]]
